@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { EconomicState, HistoricalDataPoint, GameStatus, GameEvent } from './types';
 import { INITIAL_STATE, THRESHOLDS, MAX_TURNS } from './constants';
 import { calculateNextTurn, generateRandomEvent } from './services/simulationEngine';
@@ -42,13 +42,13 @@ const App: React.FC = () => {
 
   }, [gameState, status]);
 
-  const handleNextTurn = async () => {
+  const handleNextTurn = () => {
     if (status !== GameStatus.PLAYING) return;
     setLoading(true);
 
-    // Artificial delay for "simulation" feel
-    setTimeout(async () => {
-      // 1. Roll for random events (now state aware)
+    // Artificial delay for "simulation" feel, but lighter now
+    setTimeout(() => {
+      // 1. Roll for random events
       const event = generateRandomEvent(gameState);
       setCurrentEvent(event);
       
@@ -66,12 +66,12 @@ const App: React.FC = () => {
       setHistory(prev => [...prev, historyPoint]);
       setGameState(nextState);
 
-      // 4. Generate News (Local Rule-based now)
-      const commentary = await generateMarketCommentary(nextState, event);
+      // 4. Generate News (Synchronous Rule-based)
+      const commentary = generateMarketCommentary(nextState, event);
       setNews(commentary);
 
       setLoading(false);
-    }, 800);
+    }, 600);
   };
 
   const handleRestart = () => {
@@ -99,8 +99,8 @@ const App: React.FC = () => {
     // Immediate effect: Inflation expectations rise, Approval drops slightly (fear of inflation), M2 up
     setGameState(prev => ({
       ...prev,
-      moneySupply: prev.moneySupply + 1.0, // BOOSTED to 1.0T
-      inflation: prev.inflation + 0.8, // More instant impact
+      moneySupply: prev.moneySupply + 1.0, 
+      inflation: prev.inflation + 0.8,
       publicApproval: prev.publicApproval - 2
     }));
     setNews("🖨️ MEGA-PRINT! $1 Trillion injected! The markets are swimming in cash!");
@@ -114,7 +114,7 @@ const App: React.FC = () => {
       taxRate: optimal.taxRate,
       govtSpending: optimal.govtSpending
     }));
-    setNews(`⚖️ Policy Auto-Adjusted: ${optimal.reason}`);
+    setNews(`⚖️ Mathematical Model Applied: ${optimal.reason}`);
   };
 
   const getStatusMessage = () => {
@@ -273,7 +273,6 @@ const App: React.FC = () => {
               trend={history.length > 1 && gameState.gdpGrowth > history[history.length-2].gdpGrowth ? 'up' : 'down'}
             />
             
-            {/* NEW Global Growth Card */}
             <StatCard 
               title="Global Growth" 
               value={gameState.globalGrowth.toFixed(1)} 
@@ -314,7 +313,6 @@ const App: React.FC = () => {
         {/* Right Column: Controls & Events (4 cols) */}
         <div className="lg:col-span-4 flex flex-col gap-6 h-full">
           
-          {/* Control Panel now takes full space since Advisor is gone */}
           <div className="flex-1 min-h-[400px]">
             <ControlPanel 
               interestRate={gameState.interestRate}

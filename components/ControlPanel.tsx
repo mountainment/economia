@@ -119,12 +119,12 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
           </div>
         </div>
 
-        {/* Auto Stabilize Button (Non-Bot) */}
+        {/* Optimal Policy Button */}
         <button
           onClick={onAutoFix}
           className="w-full py-3 rounded-xl border-2 border-indigo-200 text-indigo-600 font-bold hover:bg-indigo-50 transition-colors flex items-center justify-center gap-2"
         >
-          <span>⚖️</span> Auto-Stabilize Policy
+          <span>📐</span> Mathematically Optimize
         </button>
 
         {/* Next Turn Button */}

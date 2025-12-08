@@ -1,15 +1,15 @@
 import { EconomicState, GameEvent } from "../types";
 
-// Local news generation logic (No API)
-export const generateMarketCommentary = async (state: EconomicState, lastEvent: GameEvent | null): Promise<string> => {
-  // Simulate network delay slightly for realism
-  await new Promise(resolve => setTimeout(resolve, 300));
+// NEWS SERVICE (LOCAL ONLY)
+// No external API calls. Purely local string templates.
 
+export const generateMarketCommentary = (state: EconomicState, lastEvent: GameEvent | null): string => {
+  // 1. Event Commentary
   if (lastEvent) {
     return `${lastEvent.newsHeadline} ${getEmojiForEvent(lastEvent.severity)}`;
   }
 
-  // Logic based on indicators
+  // 2. High Inflation
   if (state.inflation > 8.0) {
     return getRandom([
       "Prices are skyrocketing! Consumers are panic buying! 🛒🔥",
@@ -19,6 +19,7 @@ export const generateMarketCommentary = async (state: EconomicState, lastEvent: 
     ]);
   }
 
+  // 3. Deflation
   if (state.inflation < 0) {
     return getRandom([
       "Deflationary spiral? Prices are falling! ❄️",
@@ -28,6 +29,7 @@ export const generateMarketCommentary = async (state: EconomicState, lastEvent: 
     ]);
   }
 
+  // 4. Recession
   if (state.gdpGrowth < -2.0) {
     return getRandom([
       "Recession confirmed! GDP is shrinking! 📉",
@@ -37,6 +39,7 @@ export const generateMarketCommentary = async (state: EconomicState, lastEvent: 
     ]);
   }
 
+  // 5. Unemployment
   if (state.unemployment > 10.0) {
     return getRandom([
       "Unemployment crisis! Job lines are growing. 👷‍♂️📉",
@@ -46,6 +49,7 @@ export const generateMarketCommentary = async (state: EconomicState, lastEvent: 
     ]);
   }
 
+  // 6. Boom
   if (state.gdpGrowth > 5.0 && state.inflation < 4.0) {
     return getRandom([
       "Economic Boom! The good times are rolling! 🚀",
@@ -55,6 +59,7 @@ export const generateMarketCommentary = async (state: EconomicState, lastEvent: 
     ]);
   }
 
+  // 7. Debt
   if (state.nationalDebt > 150) {
     return getRandom([
       "Debt Crisis looming? Bond markets are nervous. 📜😰",
@@ -64,7 +69,7 @@ export const generateMarketCommentary = async (state: EconomicState, lastEvent: 
     ]);
   }
 
-  // Default / Boring
+  // 8. Default / Boring
   return getRandom([
     "Markets are mixed today. ⚖️",
     "Traders await the next Central Bank decision. 🏦",
